@@ -9,7 +9,8 @@ const CATEGORIES = [
   'Direito Tributário',
   'Trabalhista Empresarial',
   'Direito Empresarial',
-  'Direito Previdenciário'
+  'Direito Previdenciário',
+  'Direito Cível'
 ];
 
 const AREA_PAGES = [
@@ -172,6 +173,7 @@ function parseFrontmatter(rawContent, fileName) {
 
   return {
     titulo: meta.titulo,
+    titleTag: meta.title_tag || '',
     slug,
     categoria: meta.categoria,
     data: meta.data,
@@ -512,6 +514,10 @@ ${safeJsonLd(jsonLd)}
             margin: 2.25rem 0;
         }
 
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -823,72 +829,153 @@ ${cardsHtml}
         </section>`;
 }
 
+function extractFaqSection(markdownBody) {
+  const normalized = String(markdownBody || '').replace(/\r\n/g, '\n');
+  const faqHeadingMatch = /\n##\s+(D[úu]vidas\s+[Ff]requentes[^\n]*)\n([\s\S]*)$/.exec(normalized);
+
+  if (!faqHeadingMatch) {
+    return { mainMarkdown: markdownBody, faqTitle: null, faqItems: [] };
+  }
+
+  const faqTitle = faqHeadingMatch[1].trim();
+  const faqSectionBody = faqHeadingMatch[2].trim();
+  const questionBlocks = faqSectionBody.split(/\n(?=###\s+)/);
+  const faqItems = [];
+
+  for (const block of questionBlocks) {
+    const match = /^###\s+([^\n]+)\n+([\s\S]+)$/.exec(block.trim());
+    if (!match) continue;
+    const question = match[1].trim();
+    const answer = match[2].replace(/\n+/g, ' ').trim();
+    if (question && answer) {
+      faqItems.push({ question, answer });
+    }
+  }
+
+  if (faqItems.length === 0) {
+    return { mainMarkdown: markdownBody, faqTitle: null, faqItems: [] };
+  }
+
+  const mainMarkdown = normalized.slice(0, faqHeadingMatch.index).trim();
+  return { mainMarkdown, faqTitle, faqItems };
+}
+
+function renderFaqSection(faqTitle, faqItems) {
+  if (!faqItems || faqItems.length === 0) return '';
+
+  const itemsHtml = faqItems
+    .map(
+      (item) => `                    <details class="group bg-brand-card border border-brand-border rounded-xl p-5 sm:p-6 transition-colors open:border-brand-gold/50">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-base sm:text-lg font-semibold text-brand-ivory">
+                            <span>${escapeHtml(item.question)}</span>
+                            <svg class="w-4 h-4 text-brand-goldLight shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <p class="mt-4 pt-4 border-t border-brand-border/40 text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                            ${formatInlineMarkdown(item.answer)}
+                        </p>
+                    </details>`
+    )
+    .join('\n');
+
+  return `
+                <!-- ================= DÚVIDAS FREQUENTES ================= -->
+                <section aria-label="Dúvidas Frequentes" class="mt-14 pt-10 border-t border-brand-border/40">
+                    <div class="mb-8">
+                        <span class="text-xs uppercase tracking-[0.25em] text-brand-goldLight font-semibold">Esclarecimentos</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-ivory mt-2">
+                            ${escapeHtml(faqTitle)}
+                        </h2>
+                    </div>
+                    <div class="space-y-4">
+${itemsHtml}
+                    </div>
+                </section>`;
+}
+
 function renderArticlePage(article, allArticles) {
   const canonicalUrl = `${SITE_URL}/artigos/${article.slug}.html`;
-  const pageTitle = `${article.titulo} | Thiago Rangel Advocacia & Consultoria`;
+  const pageTitle = article.titleTag || `${article.titulo} | Thiago Rangel Advocacia & Consultoria`;
   const categoryFilterUrl = `../artigos.html?categoria=${encodeURIComponent(article.categoria)}`;
-  const bodyHtml = markdownToHtml(article.bodyMarkdown);
+  const { mainMarkdown, faqTitle, faqItems } = extractFaqSection(article.bodyMarkdown);
+  const bodyHtml = markdownToHtml(mainMarkdown);
+  const faqHtml = renderFaqSection(faqTitle, faqItems);
   const whatsappText = encodeURIComponent(
     `Olá, Dr. Thiago. Li o artigo "${article.titulo}" e gostaria de uma orientação jurídica.`
   );
 
+  const graphNodes = [
+    {
+      '@type': 'Article',
+      headline: article.titulo,
+      description: article.resumo,
+      image: `${SITE_URL}/foto-rosto.webp`,
+      datePublished: article.data,
+      dateModified: article.data,
+      author: {
+        '@type': 'Person',
+        name: 'Dr. Thiago Rangel',
+        url: `${SITE_URL}/#sobre`
+      },
+      publisher: {
+        '@id': `${SITE_URL}/#legalservice`
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl
+      },
+      articleSection: article.categoria,
+      keywords: article.palavrasChave,
+      inLanguage: 'pt-BR'
+    },
+    LEGAL_SERVICE_SCHEMA,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Início',
+          item: `${SITE_URL}/`
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Artigos',
+          item: `${SITE_URL}/artigos.html`
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: article.categoria,
+          item: `${SITE_URL}/artigos.html?categoria=${encodeURIComponent(article.categoria)}`
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: article.titulo,
+          item: canonicalUrl
+        }
+      ]
+    }
+  ];
+
+  if (faqItems.length > 0) {
+    graphNodes.push({
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer
+        }
+      }))
+    });
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: article.titulo,
-        description: article.resumo,
-        image: `${SITE_URL}/foto-rosto.webp`,
-        datePublished: article.data,
-        dateModified: article.data,
-        author: {
-          '@type': 'Person',
-          name: 'Dr. Thiago Rangel',
-          url: `${SITE_URL}/#sobre`
-        },
-        publisher: {
-          '@id': `${SITE_URL}/#legalservice`
-        },
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': canonicalUrl
-        },
-        articleSection: article.categoria,
-        keywords: article.palavrasChave,
-        inLanguage: 'pt-BR'
-      },
-      LEGAL_SERVICE_SCHEMA,
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Início',
-            item: `${SITE_URL}/`
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Artigos',
-            item: `${SITE_URL}/artigos.html`
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: article.categoria,
-            item: `${SITE_URL}/artigos.html?categoria=${encodeURIComponent(article.categoria)}`
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
-            name: article.titulo,
-            item: canonicalUrl
-          }
-        ]
-      }
-    ]
+    '@graph': graphNodes
   };
 
   const headHtml = renderHead({
@@ -965,7 +1052,7 @@ ${headerHtml}
                 
                 <div class="article-content">
 ${bodyHtml}
-                </div>
+                </div>${faqHtml}
 
                 <!-- ================= BLOCO INSTITUCIONAL OAB ================= -->
                 <aside aria-label="Nota Informativa e Assinatura Profissional" class="mt-14 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-xl">
