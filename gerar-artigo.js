@@ -12,6 +12,13 @@ const CATEGORIES = [
   'Direito Previdenciário'
 ];
 
+const AREA_PAGES = [
+  { label: 'Direito Tributário', file: 'direito-tributario.html' },
+  { label: 'Trabalhista Empresarial', file: 'direito-trabalhista-empresarial.html' },
+  { label: 'Direito Previdenciário', file: 'direito-previdenciario.html' },
+  { label: 'Direito Cível e Trânsito', file: 'direito-civel.html' }
+];
+
 const MONTHS_PT = [
   'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
   'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
@@ -530,6 +537,16 @@ function renderHeader({ basePath, isArticlesActive }) {
     ? 'mobile-link block px-3 py-2 rounded-md text-base font-semibold text-brand-goldLight bg-brand-card'
     : 'mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight';
 
+  const desktopDropdownItems = AREA_PAGES.map(
+    (area) =>
+      `                            <a href="${basePath}${area.file}" class="block px-4 py-2.5 text-xs font-medium text-brand-ivory hover:bg-brand-surface hover:text-brand-goldLight transition-colors">${escapeHtml(area.label)}</a>`
+  ).join('\n');
+
+  const mobileAreaSublinks = AREA_PAGES.map(
+    (area) =>
+      `                <a href="${basePath}${area.file}" class="mobile-link block px-3 py-1.5 rounded-md text-sm font-normal text-brand-muted hover:bg-brand-card hover:text-brand-goldLight">${escapeHtml(area.label)}</a>`
+  ).join('\n');
+
   return `    <!-- ================= 1. HEADER / NAVEGAÇÃO ================= -->
     <header class="fixed top-0 left-0 w-full z-40 glass-header border-b border-brand-border/40 transition-all duration-300" id="main-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -547,7 +564,17 @@ function renderHeader({ basePath, isArticlesActive }) {
             <!-- Menu Desktop -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-ivory" aria-label="Navegação Principal">
                 <a href="${basePath}index.html#inicio" class="hover:text-brand-goldLight transition-colors py-1">Início</a>
-                <a href="${basePath}index.html#areas" class="hover:text-brand-goldLight transition-colors py-1">Áreas de Atuação</a>
+                <div class="relative group py-2">
+                    <a href="${basePath}index.html#areas" class="inline-flex items-center hover:text-brand-goldLight transition-colors py-1">
+                        Áreas de Atuação
+                        <svg class="w-3.5 h-3.5 ml-1.5 text-brand-goldLight transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                        <div class="bg-brand-card border border-brand-border rounded-xl shadow-2xl py-2 backdrop-blur-md">
+${desktopDropdownItems}
+                        </div>
+                    </div>
+                </div>
                 <a href="${basePath}index.html#sobre" class="hover:text-brand-goldLight transition-colors py-1">O Escritório</a>
                 <a href="${basePath}index.html#diferenciais" class="hover:text-brand-goldLight transition-colors py-1">Diferenciais</a>
                 <a href="${basePath}artigos.html" class="${articlesDesktopClass}">Artigos</a>
@@ -573,6 +600,9 @@ function renderHeader({ basePath, isArticlesActive }) {
         <div id="mobile-menu" class="hidden md:hidden bg-brand-black/95 border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
             <a href="${basePath}index.html#inicio" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Início</a>
             <a href="${basePath}index.html#areas" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Áreas de Atuação</a>
+            <div class="pl-4 ml-3 border-l border-brand-border/60 space-y-1">
+${mobileAreaSublinks}
+            </div>
             <a href="${basePath}index.html#sobre" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">O Escritório</a>
             <a href="${basePath}index.html#diferenciais" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Diferenciais</a>
             <a href="${basePath}artigos.html" class="${articlesMobileClass}">Artigos</a>
@@ -589,6 +619,11 @@ function renderHeader({ basePath, isArticlesActive }) {
 }
 
 function renderFooter({ basePath }) {
+  const footerAreaLinks = AREA_PAGES.map(
+    (area) =>
+      `                        <li><a href="${basePath}${area.file}" class="hover:text-brand-goldLight transition-colors">${escapeHtml(area.label)}</a></li>`
+  ).join('\n');
+
   return `    <!-- ================= FOOTER ================= -->
     <footer class="bg-brand-black border-t border-brand-border/40 pt-16 pb-12 text-brand-muted text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -596,7 +631,7 @@ function renderFooter({ basePath }) {
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brand-border/30">
                 
                 <!-- Coluna 1: Logo Oficial -->
-                <div class="md:col-span-5 space-y-4">
+                <div class="md:col-span-4 space-y-4">
                     <div class="flex items-center">
                         <img src="${basePath}logo-horizontal.webp" 
                              alt="Thiago Rangel Advocacia & Consultoria" 
@@ -611,7 +646,7 @@ function renderFooter({ basePath }) {
                 </div>
 
                 <!-- Coluna 2: Navegação -->
-                <div class="md:col-span-3 space-y-3">
+                <div class="md:col-span-2 space-y-3">
                     <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Navegação</div>
                     <ul class="space-y-2">
                         <li><a href="${basePath}index.html#inicio" class="hover:text-brand-goldLight transition-colors">Início</a></li>
@@ -623,8 +658,16 @@ function renderFooter({ basePath }) {
                     </ul>
                 </div>
 
-                <!-- Coluna 3: Registro & Informações Legais -->
-                <div class="md:col-span-4 space-y-3">
+                <!-- Coluna 3: Áreas de Atuação -->
+                <div class="md:col-span-3 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Áreas de Atuação</div>
+                    <ul class="space-y-2">
+${footerAreaLinks}
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Registro & Informações Legais -->
+                <div class="md:col-span-3 space-y-3">
                     <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Registro Profissional</div>
                     <p class="text-sm text-brand-ivory font-medium">OAB/PR nº 137.768</p>
                     <p class="text-[11px] leading-relaxed text-brand-muted font-light">
@@ -1263,6 +1306,12 @@ function generateSitemap(articles) {
       changefreq: 'weekly',
       priority: '1.0'
     },
+    ...AREA_PAGES.map((area) => ({
+      loc: `${SITE_URL}/${area.file}`,
+      lastmod: latestDate,
+      changefreq: 'monthly',
+      priority: '0.9'
+    })),
     {
       loc: `${SITE_URL}/artigos.html`,
       lastmod: latestDate,

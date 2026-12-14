@@ -147,7 +147,20 @@
             <!-- Menu Desktop -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-ivory" aria-label="Navegação Principal">
                 <a href="#inicio" class="hover:text-brand-goldLight transition-colors py-1">Início</a>
-                <a href="#areas" class="hover:text-brand-goldLight transition-colors py-1">Áreas de Atuação</a>
+                <div class="relative group py-2">
+                    <a href="#areas" class="inline-flex items-center hover:text-brand-goldLight transition-colors py-1">
+                        Áreas de Atuação
+                        <svg class="w-3.5 h-3.5 ml-1.5 text-brand-goldLight transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                        <div class="bg-brand-card border border-brand-border rounded-xl shadow-2xl py-2 backdrop-blur-md">
+                            <a href="direito-tributario.html" class="block px-4 py-2.5 text-xs font-medium text-brand-ivory hover:bg-brand-surface hover:text-brand-goldLight transition-colors">Direito Tributário</a>
+                            <a href="direito-trabalhista-empresarial.html" class="block px-4 py-2.5 text-xs font-medium text-brand-ivory hover:bg-brand-surface hover:text-brand-goldLight transition-colors">Trabalhista Empresarial</a>
+                            <a href="direito-previdenciario.html" class="block px-4 py-2.5 text-xs font-medium text-brand-ivory hover:bg-brand-surface hover:text-brand-goldLight transition-colors">Direito Previdenciário</a>
+                            <a href="direito-civel.html" class="block px-4 py-2.5 text-xs font-medium text-brand-ivory hover:bg-brand-surface hover:text-brand-goldLight transition-colors">Direito Cível e Trânsito</a>
+                        </div>
+                    </div>
+                </div>
                 <a href="#sobre" class="hover:text-brand-goldLight transition-colors py-1">O Escritório</a>
                 <a href="#diferenciais" class="hover:text-brand-goldLight transition-colors py-1">Diferenciais</a>
                 <a href="artigos.html" class="hover:text-brand-goldLight transition-colors py-1">Artigos</a>
@@ -173,6 +186,12 @@
         <div id="mobile-menu" class="hidden md:hidden bg-brand-black/95 border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
             <a href="#inicio" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Início</a>
             <a href="#areas" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Áreas de Atuação</a>
+            <div class="pl-4 ml-3 border-l border-brand-border/60 space-y-1">
+                <a href="direito-tributario.html" class="mobile-link block px-3 py-1.5 rounded-md text-sm font-normal text-brand-muted hover:bg-brand-card hover:text-brand-goldLight">Direito Tributário</a>
+                <a href="direito-trabalhista-empresarial.html" class="mobile-link block px-3 py-1.5 rounded-md text-sm font-normal text-brand-muted hover:bg-brand-card hover:text-brand-goldLight">Trabalhista Empresarial</a>
+                <a href="direito-previdenciario.html" class="mobile-link block px-3 py-1.5 rounded-md text-sm font-normal text-brand-muted hover:bg-brand-card hover:text-brand-goldLight">Direito Previdenciário</a>
+                <a href="direito-civel.html" class="mobile-link block px-3 py-1.5 rounded-md text-sm font-normal text-brand-muted hover:bg-brand-card hover:text-brand-goldLight">Direito Cível e Trânsito</a>
+            </div>
             <a href="#sobre" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">O Escritório</a>
             <a href="#diferenciais" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Diferenciais</a>
             <a href="artigos.html" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-ivory hover:bg-brand-card hover:text-brand-goldLight">Artigos</a>
@@ -259,127 +278,107 @@
                     </p>
                 </div>
 
-                <!-- Grid Simétrico de 6 Cards (3x2) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="areas-grid">
+                <!-- Grid Simétrico de 4 Pilares (2x2) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="areas-grid">
                     
-                    <!-- Card 1: Gestão de Passivo Tributário (Frente Principal) -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-gold/50 transition-all duration-300 card-glow flex flex-col justify-between">
+                    <!-- Card 1: Direito Tributário Empresarial -->
+                    <div class="area-card group bg-brand-card p-6 sm:p-7 rounded-2xl border border-brand-gold/50 transition-all duration-300 card-glow flex flex-col justify-between">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/40 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3-1m0 0l3 1m-3-1v15m9-15l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M18 7l3-1m0 0l3 1m-3-1v15M6 21h12"></path></svg>
                             </div>
                             <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-gold/40 px-2 py-0.5 rounded inline-block mb-2">Tributário • Frente Principal</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
-                                Gestão de Passivo Tributário
+                            <h3 class="font-serif text-xl font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
+                                Direito Tributário Empresarial
                             </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Mapeamento de dívidas fiscais, análise de risco, negociação de transação tributária na PGFN, parcelamentos e recuperação de créditos tributários pagos a maior.
+                            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light mb-5">
+                                Gestão de passivo fiscal e transação tributária na PGFN, auditoria pré-parcelamento, contencioso administrativo tributário, revisão fiscal e regularização de CND e CPEN para empresas.
                             </p>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20consultoria%20sobre%20Gest%C3%A3o%20de%20Passivo%20Tribut%C3%A1rio." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-
-                    <!-- Card 2: Contencioso Administrativo Fiscal -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/30 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                            </div>
-                            <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Tributário</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
-                                Contencioso Administrativo Fiscal
-                            </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Defesa técnica em autos de infração e notificações fiscais perante a Receita Federal (DRJ e CARF) e conselhos estaduais e municipais, com análise de nulidades e decadência.
-                            </p>
+                        <div class="pt-4 border-t border-brand-border/40 flex flex-wrap items-center justify-between gap-3">
+                            <a href="direito-tributario.html" class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory transition-colors">
+                                Ver detalhes da atuação <span class="ml-1.5" aria-hidden="true">→</span>
+                            </a>
+                            <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20consultoria%20sobre%20Direito%20Tribut%C3%A1rio%20Empresarial." target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center text-[11px] font-medium text-brand-muted hover:text-brand-goldLight transition-colors">
+                                Falar com o escritório
+                            </a>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Contencioso%20Administrativo%20Fiscal." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
                     </div>
 
-                    <!-- Card 3: Direito Trabalhista Empresarial -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
+                    <!-- Card 2: Direito Trabalhista Empresarial -->
+                    <div class="area-card group bg-brand-card p-6 sm:p-7 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/30 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             </div>
                             <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Trabalhista Patronal</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
+                            <h3 class="font-serif text-xl font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
                                 Direito Trabalhista Empresarial
                             </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Defesa patronal em reclamações trabalhistas, auditoria preventiva de rotinas de RH, adequação de jornadas e revisão de contratos de trabalho e prestação de serviços.
+                            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light mb-5">
+                                Consultoria trabalhista preventiva, adequação à Escala 5x2 (Portaria MTE nº 2.041/2026), auditoria de rotinas de RH, contratos, defesa patronal e acordos judiciais e extrajudiciais.
                             </p>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20consultoria%20em%20Direito%20Trabalhista%20Empresarial." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-
-                    <!-- Card 4: Direito Empresarial e Contratos -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/30 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            </div>
-                            <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Empresarial</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
-                                Direito Empresarial e Contratos
-                            </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Elaboração e revisão de contratos comerciais, consultoria jurídica preventiva no dia a dia do negócio, medidas de cobrança empresarial e estruturação societária.
-                            </p>
+                        <div class="pt-4 border-t border-brand-border/40 flex flex-wrap items-center justify-between gap-3">
+                            <a href="direito-trabalhista-empresarial.html" class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory transition-colors">
+                                Ver detalhes da atuação <span class="ml-1.5" aria-hidden="true">→</span>
+                            </a>
+                            <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20consultoria%20em%20Direito%20Trabalhista%20Empresarial." target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center text-[11px] font-medium text-brand-muted hover:text-brand-goldLight transition-colors">
+                                Falar com o escritório
+                            </a>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Quero%20conhecer%20a%20assessoria%20em%20Direito%20Empresarial%20e%20Contratos." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
                     </div>
 
-                    <!-- Card 5: Direito Previdenciário (INSS) -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
+                    <!-- Card 3: Direito Previdenciário (INSS) -->
+                    <div class="area-card group bg-brand-card p-6 sm:p-7 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/30 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                             </div>
                             <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Previdenciário</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
+                            <h3 class="font-serif text-xl font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
                                 Direito Previdenciário (INSS)
                             </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Requerimentos, recursos administrativos e ações judiciais envolvendo aposentadorias, planejamento previdenciário, BPC/LOAS, pensão por morte, auxílio-doença e auxílio-acidente.
+                            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light mb-5">
+                                Benefícios por incapacidade, auxílio-acidente, BPC/LOAS, planejamento previdenciário com análise de CNIS, aposentadorias, pensão por morte e revisões junto ao INSS.
                             </p>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Previdenci%C3%A1rio%20(INSS)." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
+                        <div class="pt-4 border-t border-brand-border/40 flex flex-wrap items-center justify-between gap-3">
+                            <a href="direito-previdenciario.html" class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory transition-colors">
+                                Ver detalhes da atuação <span class="ml-1.5" aria-hidden="true">→</span>
+                            </a>
+                            <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Previdenci%C3%A1rio%20(INSS)." target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center text-[11px] font-medium text-brand-muted hover:text-brand-goldLight transition-colors">
+                                Falar com o escritório
+                            </a>
+                        </div>
                     </div>
 
-                    <!-- Card 6: Atuações Complementares -->
-                    <div class="area-card group bg-brand-card p-6 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
+                    <!-- Card 4: Direito Cível e Trânsito -->
+                    <div class="area-card group bg-brand-card p-6 sm:p-7 rounded-2xl border border-brand-border transition-all duration-300 card-glow flex flex-col justify-between">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-gold/30 flex items-center justify-center text-brand-goldLight mb-5 group-hover:bg-brand-gold group-hover:text-brand-black transition-colors">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 14v5m4-5v5m4-5v5M3 10h18M3 7l9-4 9 4M4 10h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9zM2 20h20"></path></svg>
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             </div>
-                            <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Demandas Específicas</span>
-                            <h3 class="font-serif text-lg font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
-                                Atuações Complementares
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-brand-goldLight bg-brand-surface border border-brand-border px-2 py-0.5 rounded inline-block mb-2">Cível, Contratos &amp; Trânsito</span>
+                            <h3 class="font-serif text-xl font-bold text-brand-ivory mb-2 group-hover:text-brand-goldLight transition-colors">
+                                Direito Cível e Trânsito
                             </h3>
-                            <p class="text-xs text-brand-muted leading-relaxed font-light mb-4">
-                                Atendimento técnico em Direito Bancário e fraudes digitais (golpe do Pix), revisão de contratos financeiros, problemas com voos e defesa em multas e CNH.
+                            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light mb-5">
+                                Contratos e cobranças, direito bancário e fraudes digitais (golpe do Pix), defesa administrativa e judicial de trânsito e CNH, direito aéreo e responsabilidade civil.
                             </p>
                         </div>
-                        <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20uma%20an%C3%A1lise%20jur%C3%ADdica." target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory pt-4 border-t border-brand-border/40">
-                            Consultar Especialista <svg class="w-2.5 h-2.5 ml-1.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
+                        <div class="pt-4 border-t border-brand-border/40 flex flex-wrap items-center justify-between gap-3">
+                            <a href="direito-civel.html" class="inline-flex items-center text-xs font-semibold text-brand-goldLight hover:text-brand-ivory transition-colors">
+                                Ver detalhes da atuação <span class="ml-1.5" aria-hidden="true">→</span>
+                            </a>
+                            <a href="https://wa.me/5544984410950?text=Ol%C3%A1,%20Dr.%20Thiago.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20C%C3%ADvel%20e%20Tr%C3%A2nsito." target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center text-[11px] font-medium text-brand-muted hover:text-brand-goldLight transition-colors">
+                                Falar com o escritório
+                            </a>
+                        </div>
                     </div>
 
                 </div>
@@ -792,7 +791,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brand-border/30">
                 
                 <!-- Coluna 1: Logo Oficial -->
-                <div class="md:col-span-5 space-y-4">
+                <div class="md:col-span-4 space-y-4">
                     <div class="flex items-center">
                         <img src="logo-horizontal.webp" 
                              alt="Thiago Rangel Advocacia & Consultoria" 
@@ -807,7 +806,7 @@
                 </div>
 
                 <!-- Coluna 2: Navegação -->
-                <div class="md:col-span-3 space-y-3">
+                <div class="md:col-span-2 space-y-3">
                     <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Navegação</div>
                     <ul class="space-y-2">
                         <li><a href="#inicio" class="hover:text-brand-goldLight transition-colors">Início</a></li>
@@ -819,8 +818,19 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 3: Registro & Informações Legais -->
-                <div class="md:col-span-4 space-y-3">
+                <!-- Coluna 3: Áreas de Atuação -->
+                <div class="md:col-span-3 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Áreas de Atuação</div>
+                    <ul class="space-y-2">
+                        <li><a href="direito-tributario.html" class="hover:text-brand-goldLight transition-colors">Direito Tributário</a></li>
+                        <li><a href="direito-trabalhista-empresarial.html" class="hover:text-brand-goldLight transition-colors">Trabalhista Empresarial</a></li>
+                        <li><a href="direito-previdenciario.html" class="hover:text-brand-goldLight transition-colors">Direito Previdenciário</a></li>
+                        <li><a href="direito-civel.html" class="hover:text-brand-goldLight transition-colors">Direito Cível e Trânsito</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Registro & Informações Legais -->
+                <div class="md:col-span-3 space-y-3">
                     <div class="text-xs font-bold uppercase tracking-wider text-brand-ivory">Registro Profissional</div>
                     <p class="text-sm text-brand-ivory font-medium">OAB/PR nº 137.768</p>
                     <p class="text-[11px] leading-relaxed text-brand-muted font-light">
